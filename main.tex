@@ -1,0 +1,298 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Psis}{\Psi^{\star}}
+\DeclareMathOperator{\polylog}{polylog}
+
+\title{Sparse spanning subgraphs and vertex conductance}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\date{27 November 2026}
+\subjclass[2020]{05C40, 05C48, 05C85, 60J10}
+\keywords{vertex conductance, vertex expansion, graph sparsification, expander flows, spectral sparsifiers}
+
+\begin{document}
+
+\begin{abstract}
+For a finite graph $G$ on $n$ vertices let $\Psis(G)$ be its vertex conductance, the least ratio $|\partial S|/|S|$ over
+nonempty $S$ with $|S|\le n/2$, where $\partial S$ is the outer vertex boundary. We show that for every $D>1$ each graph
+has a spanning subgraph with at most $\lceil D(n-1)\rceil$ edges whose vertex conductance is at least
+$c_D\min\{1,\Psis(G)\}/\sqrt{\log 2n}$, and that the factor $\sqrt{\log n}$ cannot be removed: there are graphs with
+$\Psis(G)\ge c$ for which every spanning subgraph with at most $Dn$ edges has vertex conductance at most $CD/\sqrt{\log n}$.
+This answers a question of Olesker-Taylor and Zanetti. The positive part combines a vertex-capacitated expander flow of
+Lau, Tung and Wang with the spectral sparsifiers of Batson, Spielman and Srivastava; the negative part is a coordinate
+count on powers of the discrete cube.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G=(V,E)$ be a finite simple graph with $n=|V|\ge 2$. For $S\subseteq V$ write
+\[
+  \partial S=\{y\notin S:\ \exists x\in S,\ \{x,y\}\in E\}
+\]
+for the outer vertex boundary, and let
+\[
+  \Psis(G)=\min_{0<|S|\le n/2}\frac{|\partial S|}{|S|}
+\]
+be the vertex conductance of $G$. Olesker-Taylor and Zanetti \cite{OTZ} proved a Cheeger-type inequality for the optimal
+spectral gap $\gamma^\star$ of a Markov chain on the edges of $G$ with uniform equilibrium,
+$\Psis(G)^2/\log n\lesssim\gamma^\star\lesssim\Psis(G)$, where $\lesssim$ hides absolute constant factors, and the
+corresponding bounds $\Psis(G)^{-1}\lesssim\tau^\star\lesssim\Psis(G)^{-2}(\log n)^2$ for the fastest mixing time
+$\tau^\star$; the starred symbols follow their notation. Kwok, Lau and Tung \cite{KLT} replaced $\log n$ by $\log\Delta$ in
+the spectral lower bound, where $\Delta$ is the maximum degree, showed that this is optimal assuming the small-set expansion
+conjecture, and extended the inequality to weighted vertex expansion.
+
+In their concluding section Olesker-Taylor and Zanetti ask for a sparsifier of $G$, an edge-induced sparse subgraph that
+approximately preserves the vertex conductance. They observe that their work together with the sparsifiers of Batson,
+Spielman and Srivastava \cite{BSS} gives a subgraph with a number of edges linear in $n$ whose vertex conductance is at
+least of order $\Psis(G)^2/\log n$, and they ask whether a better approximation can be obtained. The same argument with
+the bound of Kwok, Lau and Tung gives $\Psis(G)^2/\log\Delta$.
+
+It is convenient to cap the conductance at one. Put
+\[
+  h(G)=\min\{1,\Psis(G)\}.
+\]
+Testing a set of size $\lfloor n/2\rfloor$ shows $\Psis(G)\le 2$ for $n\ge 2$, so $h$ and $\Psis$ agree up to a factor
+two. More generally, for a probability measure $\pi$ with full support on $V$ let $h_\pi(G)$ be the same quantity with
+$|\cdot|$ replaced by $\pi(\cdot)$ and the constraint $\pi(S)\le 1/2$.
+
+\begin{theorem}\label{thm:main}
+Let $D>1$.
+\begin{enumerate}
+\item Every graph $G$ on $n\ge 2$ vertices and every probability measure $\pi$ with full support on its vertex set admit a spanning subgraph $J$ with at most
+$\lceil D(n-1)\rceil$ edges and
+\[
+  h_\pi(J)\ \ge\ c_D\,\frac{h_\pi(G)}{\sqrt{\log 2n}},
+\]
+where $c_D>0$ depends only on $D$.
+\item There are absolute constants $c,C>0$ such that for every $N\ge 2$ there is a graph $G$ on $N$
+vertices with $h(G)\ge c$, for which every spanning subgraph $J$ with at most $DN$ edges satisfies
+$\Psis(J)\le CD/\sqrt{\log N}$.
+\end{enumerate}
+\end{theorem}
+
+So for a linear edge budget the optimal worst-case loss of vertex conductance is of order $\sqrt{\log n}$, and the loss
+already occurs for hosts whose conductance is bounded below by a constant. Part (1) loses a factor $\sqrt{\log n}$
+against $h(G)$, while the bound $\Psis(G)^2/\log\Delta$ loses $\log\Delta/\Psis(G)$; up to constants the bound
+$\Psis(G)^2/\log\Delta$ is the larger one exactly when $\Psis(G)\gtrsim\log\Delta/\sqrt{\log n}$. In particular a host
+as in part (2) has maximum degree $\Delta$ with $\log\Delta\ge c'_D\sqrt{\log N}$, where $c'_D>0$ depends only on $D$; for the hosts constructed in
+Section~\ref{sec:lower}, $\log\Delta$ is of order $\sqrt{\log N}\,\log\log N$. Part (1) is existential and concerns only the minimum over cuts. Section~\ref{sec:tree} records what happens at the endpoint $D=1$.
+
+Assadi, Bernstein, Langley, Lau and Wang \cite{MC} study sparse subgraphs of a bipartite graph that preserve the capped
+neighbourhood ratio $\min\{|N(X)|/|X|,1\}$ of subsets $X$ of one side, and relate this quantity to the matching
+conductance of \cite{OTZ}. Theorem~\ref{thm:main} asks only that the minimum over cuts be preserved.
+
+\section{The guarantee}\label{sec:upper}
+
+We use two published results.
+
+For a directed graph $\vec G=(V,\vec E)$ with positive vertex weights $\pi$, write
+$\partial^+S=\{v\notin S:\ \exists u\in S,\ uv\in\vec E\}$ and
+\[
+  \vec\psi_\pi(\vec G)=\min_{\emptyset\ne S\subsetneq V}
+  \frac{\min\{\pi(\partial^+S),\,\pi(\partial^+S^c)\}}{\min\{\pi(S),\,\pi(S^c)\}}.
+\]
+A feasible vertex-capacitated circulation is a function $F:\vec E\to\mathbb R_{\ge0}$ whose outgoing and incoming totals at
+each vertex $i$ are equal and at most $\pi(i)$.
+
+\begin{proposition}[{\cite[Proposition 6.5 and Remark 6.6]{LTW}}]\label{prop:ltw}
+There is an absolute constant $c>0$ such that every directed graph $\vec G$ on $n\ge2$ vertices with positive vertex weights
+$\pi$ carries a feasible vertex-capacitated circulation $F$ with
+\[
+  \sum_{i\in S,\,j\notin S}F(i,j)\ \ge\ c\,\frac{\vec\psi_\pi(\vec G)}{\sqrt{\log n}}\,\min\{\pi(S),\pi(S^c)\}
+  \qquad\text{for every }\emptyset\ne S\subsetneq V.
+\]
+\end{proposition}
+
+Lau, Tung and Wang obtain Proposition~\ref{prop:ltw} from their dual certificate for directed edge expansion by splitting
+each vertex $i$ into an arc $i_{\mathrm{in}}\to i_{\mathrm{out}}$ of capacity $\pi(i)$ \cite[Proposition 6.7]{LTW}.
+
+\begin{proposition}[{\cite[Theorem 1.1]{BSS}}]\label{prop:bss}
+Let $D>1$ and let $w$ be nonnegative weights on the edges of a graph on $n$ vertices, with Laplacian $L_w$. There are
+weights $w'$ supported on at most $\lceil D(n-1)\rceil$ edges of the support of $w$ with
+$L_w\preceq L_{w'}\preceq K_D L_w$ in the Loewner order, where $K_D=\bigl((\sqrt D+1)/(\sqrt D-1)\bigr)^2$.
+\end{proposition}
+
+\begin{lemma}\label{lem:psi}
+Let $\vec G$ be obtained from $G$ by replacing each edge with its two orientations. Then
+$\vec\psi_\pi(\vec G)\ge h_\pi(G)/2$.
+\end{lemma}
+
+\begin{proof}
+Write $h=h_\pi(G)\le1$. Both the numerator and the denominator in the definition of $\vec\psi_\pi$ are symmetric in $S$ and
+$S^c$, so we may take $\pi(S)\le1/2$. In $\vec G$ the set $\partial^+S$ is the outer vertex boundary $\partial S$ of $S$ in
+$G$, and $\pi(\partial S)\ge h\,\pi(S)$ by the definition of $h$. The set $\partial^+S^c$ is the set $B$ of vertices of $S$
+with a neighbour outside $S$. If $B=S$ then $\pi(B)=\pi(S)\ge h\pi(S)$. Otherwise $S\setminus B$ is nonempty, has mass at
+most $1/2$, and its outer boundary lies in $B$, because a vertex of $S\setminus B$ has all its neighbours in $S$. Hence
+$\pi(B)\ge h\bigl(\pi(S)-\pi(B)\bigr)$, that is $\pi(B)\ge h\pi(S)/(1+h)\ge h\pi(S)/2$. In both cases the ratio for $S$ is
+at least $h/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+Apply Proposition~\ref{prop:ltw} to the directed graph $\vec G$ of Lemma~\ref{lem:psi} and set
+$w(xy)=\tfrac12(F(x,y)+F(y,x))$ on the edges of $G$. The weighted degree of $x$ is half the sum of its outgoing and incoming
+totals, hence at most $\pi(x)$. Since $F$ is a circulation, the flow from $S$ to $S^c$ equals the flow from $S^c$ to $S$,
+so the $w$-weight of the edges between $S$ and $S^c$ equals either one. With Lemma~\ref{lem:psi} and $\log n\le\log 2n$,
+\[
+  w(\delta S)\ \ge\ \frac{c}{2}\,\frac{h_\pi(G)}{\sqrt{\log 2n}}\,\min\{\pi(S),\pi(S^c)\}
+\]
+for every cut, where $\delta S$ is the set of edges between $S$ and $S^c$.
+
+Let $w'$ be given by Proposition~\ref{prop:bss} and let $J$ be its support, a spanning subgraph with at most
+$\lceil D(n-1)\rceil$ edges. Evaluating the quadratic forms on cut indicators gives $w'(\delta S)\ge w(\delta S)$, and on
+singleton indicators gives $\deg_{w'}(x)\le K_D\deg_w(x)\le K_D\pi(x)$. Every edge of $J$ crossing $(S,S^c)$ has its outer
+endpoint in $\partial_J S$, so
+\[
+  K_D\,\pi(\partial_J S)\ \ge\ \sum_{y\in\partial_J S}\deg_{w'}(y)\ \ge\ w'(\delta S)\ \ge\ w(\delta S).
+\]
+Taking $\pi(S)\le 1/2$ and minimizing gives $h_\pi(J)\ge c\,h_\pi(G)/(2K_D\sqrt{\log 2n})$, where we may take $c\le1$,
+so that the right-hand side is at most one.
+\end{proof}
+
+\section{Powers of the cube}\label{sec:lower}
+
+Let $Q_d$ be the $d$-dimensional cube, $n=2^d$, and for $r\ge 1$ let $G_r$ join two distinct vertices of $\{0,1\}^d$ at
+Hamming distance at most $r$. We use the vertex-isoperimetric inequality for the cube in the following weak form: there
+is an absolute $c_0>0$ such that a set of density $a$ in $Q_d$ has outer vertex boundary of density at least
+$c_0a(1-a)/\sqrt d$. One may take $c_0=\sqrt2$ \cite[Theorem 3]{CEK}; the exact extremal sets are given by Harper's
+theorem \cite{Harper}.
+
+\begin{lemma}\label{lem:host}
+$h(G_r)\ge\min\{1/2,\ c_0r/(4\sqrt d)\}$.
+\end{lemma}
+
+\begin{proof}
+Fix $S$ of density $a\le1/2$ and let $a_j$ be the density of its closed $j$-neighbourhood in $Q_d$, so that $S\cup\partial_{G_r}S$
+has density $a_r$. If $a_r\ge 3a/2$ the boundary has size at least $|S|/2$. Otherwise $a\le a_j\le 3/4$ for all $j\le r$, and
+the isoperimetric inequality applied to each neighbourhood gives $a_{j+1}-a_j\ge c_0a/(4\sqrt d)$, so
+$a_r-a\ge c_0ra/(4\sqrt d)$.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+Every spanning subgraph $J$ of $G_r$ satisfies $\Psis(J)\le 2r|E(J)|/(dn)$.
+\end{lemma}
+
+\begin{proof}
+Let $e_i$ be the number of edges of $J$ whose endpoints differ in coordinate $i$. Each edge changes at most $r$ coordinates,
+so $\sum_i e_i\le r|E(J)|$ and some $i$ has $e_i\le r|E(J)|/d$. The cut $\{x_i=0\}$ has two sides of size $n/2$, and its
+outer boundary in $J$ has at most $e_i$ vertices.
+\end{proof}
+
+Taking $r=\lceil\sqrt d\rceil$ and $|E(J)|\le Dn$ in Lemmas~\ref{lem:host} and \ref{lem:count} proves
+Theorem~\ref{thm:main}(2) for $N=2^d$. Weights on the retained edges do not help: a vertex boundary is a set of vertices,
+and the count in Lemma~\ref{lem:count} does not see weights. For $r=1$ the same lemmas show that a spanning subgraph of
+$Q_d$ with $Dn$ edges loses a factor of order $\sqrt d$ against the cube's own vertex conductance, which is of order
+$1/\sqrt d$ (take the lower half by Hamming weight).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2) for general $N$]
+Since $\Psis\le 2$, for $N<16$ the complete graph serves once $C\ge2\sqrt{\log 16}$; so let $N\ge 16$ and
+$2^d\le N<2^{d+1}$, so that $d\ge 4$ and $d\ge\tfrac12\log_2 N$. Replace $N-2^d$ vertices of $G_r$ by pairs and keep the others as single vertices; join each pair
+by an edge and join every two fibres over adjacent base vertices completely. Call the result $H$; it has $N$ vertices. Let
+$S$ have $|S|\le N/2$, let $A$ be the set of base vertices whose fibres meet $S$, and $B$ its complement in the base.
+
+If at least $|S|/8$ fibres meet $S$ without being contained in it, their missing vertices lie in $\partial S$ and
+$|\partial S|\ge|S|/8$. Otherwise $|A|\ge|S|/2$, and $|B|\ge(N-|S|-|S|/8)/2\ge 7|S|/16$. In $G_r$ the cut $(A,B)$ has at
+least $c\min\{|A|,|B|\}$ vertices of $B$ adjacent to $A$: for $|A|\le|B|$ this is Lemma~\ref{lem:host}, and for $|A|>|B|$
+it is the inner-boundary argument of Lemma~\ref{lem:psi} applied to $B$. Each such base vertex has its whole fibre in
+$\partial_H S$, so $h(H)$ is bounded below by an absolute constant.
+
+For the upper bound, each coordinate cut of the base lifts to a cut of $H$ with both sides of size at least
+$2^{d-1}\ge N/4$. Edges inside a fibre change no coordinate, so the sum over coordinates of the crossing counts is still at
+most $r|E(J)|$, and the smaller side of some coordinate cut has boundary ratio at most $4r|E(J)|/(dN)$.
+\end{proof}
+
+\section{The tree budget}\label{sec:tree}
+
+The condition $D>1$ cannot be dropped. With $n-1$ edges, every connected $G$ has a spanning tree $T$ with
+$h(T)\ge 1/\lfloor n/2\rfloor$, since every nonempty proper set has a boundary vertex. In the other direction, every tree
+has a centroid, a vertex whose removal leaves components of size at most $n/2$: walk into a component of size greater
+than $n/2$ while one exists; the size on the far side strictly decreases. If $G$ has maximum degree $\Delta$, one of the at
+most $\Delta$ components has at least $(n-1)/\Delta$ vertices, and its outer boundary in $T$ is the centroid alone. On a
+bounded-degree expander every spanning tree therefore loses a factor of order $n$. On the same hosts a connected spanning
+subgraph with $n-1+s$ edges has a set of at least $(n-1)/\Delta$ and at most $n/2$ vertices with at most $1+s$ boundary
+vertices: fix a spanning tree, take the component above, and add the remaining $s$ edges, each of which adds at most one
+boundary vertex. The dependence on $s$ between a sublinear excess and the linear regime of Theorem~\ref{thm:main}
+remains to be determined.
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo}
+and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents
+record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and
+audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math
+Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Data availability}
+No data or code were generated or analysed in this work.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI proving problems. Codex agents (OpenAI) produced a first proof of
+Theorem~\ref{thm:main}, and Claude agents (Anthropic) revised the argument, checked the proofs and the references, and
+wrote the manuscript. The question is due to Olesker-Taylor and Zanetti~\cite{OTZ}. The proof of
+Theorem~\ref{thm:main}(1) combines the vertex-capacitated expander flow of Lau, Tung and Wang~\cite{LTW} with the
+spectral sparsifiers of Batson, Spielman and Srivastava~\cite{BSS}, and the proof of Theorem~\ref{thm:main}(2) uses the
+vertex-isoperimetric inequality for the cube of Harper~\cite{Harper} in the approximate form of Christofides, Ellis and
+Keevash~\cite{CEK}. The author directed the work and is responsible for the content of the paper.
+
+\begin{thebibliography}{9}
+
+\bibitem{BSS}
+J.~Batson, D.~A.~Spielman and N.~Srivastava, Twice-Ramanujan sparsifiers, \emph{SIAM J. Comput.} 41(6) (2012),
+1704--1721, doi:10.1137/090772873. arXiv:0808.0163.
+
+\bibitem{CEK}
+D.~Christofides, D.~Ellis and P.~Keevash, An approximate vertex-isoperimetric inequality for $r$-sets,
+\emph{Electron. J. Combin.} 20(4) (2013), P15, doi:10.37236/2458. arXiv:1203.3699. Numbering as in arXiv:1203.3699v1.
+
+\bibitem{Harper}
+L.~H.~Harper, Optimal numberings and isoperimetric problems on graphs, \emph{J. Combin. Theory} 1(3) (1966), 385--393,
+doi:10.1016/S0021-9800(66)80059-5.
+
+\bibitem{KLT}
+T.~C.~Kwok, L.~C.~Lau and K.~C.~Tung, Cheeger's inequalities for vertex expansion and reweighted eigenvalues,
+\emph{SIAM J. Comput.} 54(6) (2025), 1568--1625, doi:10.1137/22m1534407. arXiv:2203.06168.
+
+\bibitem{LTW}
+L.~C.~Lau, K.~C.~Tung and R.~Wang, Fast algorithms for directed graph partitioning using flows and reweighted eigenvalues,
+in \emph{Proceedings of the 2024 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)}, 2024, 591--624,
+doi:10.1137/1.9781611977912.22. Numbering as in arXiv:2306.09128v1.
+
+\bibitem{MC}
+S.~Assadi, A.~Bernstein, Z.~Langley, L.~C.~Lau and R.~Wang, Streaming and communication complexity of load-balancing via
+matching contractors, arXiv:2410.16094, 2024.
+
+\bibitem{OTZ}
+S.~Olesker-Taylor and L.~Zanetti, Geometric bounds on the fastest mixing Markov chain, \emph{Probab. Theory Related Fields}
+188 (2024), 1017--1062, doi:10.1007/s00440-023-01257-x. arXiv:2111.05816.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}
