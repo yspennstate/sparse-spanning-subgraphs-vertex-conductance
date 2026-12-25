@@ -1,5 +1,7 @@
 # Sparse spanning subgraphs and vertex conductance
 
+Zenodo: [doi:10.5281/zenodo.24585388](https://doi.org/10.5281/zenodo.24585388) (all versions).
+
 For a finite graph G on n vertices let Ψ(G) be its vertex conductance, the least ratio |∂S|/|S| over nonempty S with
 |S| ≤ n/2, where ∂S is the outer vertex boundary. The paper shows that for every D > 1 each graph has a spanning
 subgraph with at most ⌈D(n−1)⌉ edges whose vertex conductance is at least c_D min{1, Ψ(G)}/√(log 2n), and that the
