@@ -12,6 +12,6 @@ Spielman and Srivastava; the negative part is a coordinate count on powers of th
 
 Files:
 
-- `main.tex`, `main.pdf`: the paper (5 pages).
+- `main.tex`, [`main.pdf`](main.pdf): the paper (5 pages).
 
 License: CC BY 4.0.
